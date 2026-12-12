@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HexShield Companion</title>
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #070b12;
+        color: #f1f5f9;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 6px;
+        color: #38bdf8;
+      }
+      p {
+        font-size: 11px;
+        color: #94a3b8;
+        margin: 0 0 10px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        margin-bottom: 4px;
+        color: #cbd5e1;
+      }
+      input, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: #0d1320;
+        color: #e2e8f0;
+        border: 1px solid #1e293b;
+        border-radius: 6px;
+        padding: 7px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 6px;
+        padding: 8px;
+        background: #38bdf8;
+        color: #070b12;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>HexShield Companion</h1>
+    <p>Send a URL or suspicious snippet directly to your HexShield console.</p>
+    <label for="baseUrl">HexShield App URL</label>
+    <input id="baseUrl" type="text" value="http://localhost:5173" />
+    <label for="payload">URL or Message Payload</label>
+    <textarea id="payload" rows="3" placeholder="Paste link or message..."></textarea>
+    <button id="inspectBtn">Inspect in HexShield</button>
+    <script src="popup.js"></script>
+  </body>
+</html>

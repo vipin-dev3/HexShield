@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "HexShield Companion Inspector",
+  "version": "1.0.0",
+  "description": "Right-click any suspicious link or selected message to inspect it safely in HexShield.",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HexShield Companion"
+  }
+}
