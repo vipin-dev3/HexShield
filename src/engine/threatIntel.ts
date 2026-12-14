@@ -10,7 +10,7 @@ export const DEFAULT_THREAT_INTEL_CONFIG: ThreatIntelConfig = {
 
 async function fetchJsonWithTimeout(url: string, init?: RequestInit, timeoutMs = 6000): Promise<unknown> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, { ...init, signal: controller.signal });
     if (!res.ok) {
@@ -18,7 +18,7 @@ async function fetchJsonWithTimeout(url: string, init?: RequestInit, timeoutMs =
     }
     return await res.json();
   } finally {
-    window.clearTimeout(timer);
+    globalThis.clearTimeout(timer);
   }
 }
 
