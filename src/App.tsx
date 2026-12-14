@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CommandHeader } from './components/CommandHeader';
 import { ModuleSidebar, WorkspaceModuleId } from './components/ModuleSidebar';
 import { LinkSafetyModule } from './components/modules/LinkSafetyModule';
@@ -161,8 +161,9 @@ export function App() {
     safeLoadJson<TrainingSample[]>(STORAGE_KEYS.NB_SAMPLES, [])
   );
 
-  const classifierRef = useRef<HybridNaiveBayesClassifier>(
-    new HybridNaiveBayesClassifier(safeLoadJson<TrainingSample[]>(STORAGE_KEYS.NB_SAMPLES, []))
+  const classifier = useMemo(
+    () => new HybridNaiveBayesClassifier(customSamples),
+    [customSamples]
   );
 
   // Module input states
@@ -209,7 +210,9 @@ export function App() {
           STORAGE_KEYS.WEIGHT_PROFILE,
           DEFAULT_WEIGHT_PROFILE
         ),
-        classifier: classifierRef.current,
+        classifier: new HybridNaiveBayesClassifier(
+          safeLoadJson<TrainingSample[]>(STORAGE_KEYS.NB_SAMPLES, [])
+        ),
       }
     )
   );
@@ -269,7 +272,6 @@ export function App() {
   }, [history]);
 
   useEffect(() => {
-    classifierRef.current.setCustomSamples(customSamples);
     try {
       localStorage.setItem(STORAGE_KEYS.NB_SAMPLES, JSON.stringify(customSamples));
     } catch {
@@ -304,7 +306,7 @@ export function App() {
           allowlist,
           customRules,
           weightProfile,
-          classifier: classifierRef.current,
+          classifier,
         }
       );
       setCurrentResult(res);
@@ -312,7 +314,7 @@ export function App() {
         appendHistory([res]);
       }
     },
-    [allowlist, customRules, weightProfile, appendHistory]
+    [allowlist, customRules, weightProfile, classifier, appendHistory]
   );
 
   // Live Scan when Message & EML module is active
@@ -409,7 +411,7 @@ export function App() {
             allowlist,
             customRules,
             weightProfile,
-            classifier: classifierRef.current,
+            classifier,
           }
         );
         return { index: idx, input: line, result };
@@ -478,7 +480,7 @@ export function App() {
         allowlist: nextAllowlist,
         customRules: nextCustomRules,
         weightProfile: nextWeights,
-        classifier: classifierRef.current,
+        classifier,
       }
     );
     setCurrentResult(updated);
@@ -578,7 +580,7 @@ export function App() {
   const handleTrainSample = (sampleText: string, label: 'spam' | 'ham') => {
     const nextSamples = [...customSamples, { text: sampleText, label }];
     setCustomSamples(nextSamples);
-    classifierRef.current.setCustomSamples(nextSamples);
+    const updatedClassifier = new HybridNaiveBayesClassifier(nextSamples);
 
     const updated = analyzeThreat(
       {
@@ -592,7 +594,7 @@ export function App() {
         allowlist,
         customRules,
         weightProfile,
-        classifier: classifierRef.current,
+        classifier: updatedClassifier,
       }
     );
     setCurrentResult(updated);
@@ -601,9 +603,24 @@ export function App() {
 
   const handleResetCalibration = () => {
     setCustomSamples([]);
-    classifierRef.current.setCustomSamples([]);
     setLastTrainedFeedback(null);
-    reEvaluateCurrent(allowlist, customRules, weightProfile);
+    const baseClassifier = new HybridNaiveBayesClassifier([]);
+    const updated = analyzeThreat(
+      {
+        channel: currentResult.channel,
+        text: currentResult.rawText,
+        sender: currentResult.sender,
+        subject: currentResult.subject,
+        rawHeaders,
+      },
+      {
+        allowlist,
+        customRules,
+        weightProfile,
+        classifier: baseClassifier,
+      }
+    );
+    setCurrentResult(updated);
   };
 
   const flaggedThreats = useMemo(
@@ -619,7 +636,7 @@ export function App() {
     [allowlist, customRules]
   );
 
-  const nbStats = classifierRef.current.getStats();
+  const nbStats = useMemo(() => classifier.getStats(), [classifier]);
   const isFullWidthModule = activeModule === 'policy-studio' || activeModule === 'history-intel';
 
   const handleSelectModule = (mod: WorkspaceModuleId) => {

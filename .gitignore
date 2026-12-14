@@ -1,8 +1,11 @@
 # Dependencies
 node_modules/
 
-# Build artifacts
+# Build & test artifacts
 dist/
+coverage/
+playwright-report/
+test-results/
 *.tsbuildinfo
 
 # Logs

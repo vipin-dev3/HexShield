@@ -994,14 +994,12 @@ export function analyzeThreat(
     if (!rule.enabled || !rule.pattern.trim()) continue;
 
     let matched = false;
-    let matchCount = 0;
 
     if (rule.type === 'keyword') {
       const lowerNeedle = rule.pattern.trim().toLowerCase();
       const idx = rawText.toLowerCase().indexOf(lowerNeedle);
       if (idx >= 0) {
         matched = true;
-        matchCount = 1;
         rawHighlights.push({
           id: `hl-custom-${rule.id}`,
           start: idx,
@@ -1029,12 +1027,13 @@ export function analyzeThreat(
     } else if (rule.type === 'regex') {
       try {
         const customRegex = new RegExp(rule.pattern, 'gi');
+        let regexHits = 0;
         let m: RegExpExecArray | null;
         while ((m = customRegex.exec(rawText)) !== null) {
           matched = true;
-          matchCount += 1;
+          regexHits += 1;
           rawHighlights.push({
-            id: `hl-custom-${rule.id}-${matchCount}`,
+            id: `hl-custom-${rule.id}-${regexHits}`,
             start: m.index,
             end: m.index + m[0].length,
             text: m[0],
@@ -1045,7 +1044,7 @@ export function analyzeThreat(
             weight: rule.weight,
           });
           if (m.index === customRegex.lastIndex) customRegex.lastIndex += 1;
-          if (matchCount >= 5) break;
+          if (regexHits >= 5) break;
         }
       } catch {
         // Ignore invalid user regex safely

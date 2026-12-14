@@ -136,36 +136,46 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
   autoVerifySignal,
 }) => {
   const [defangUrlsInView, setDefangUrlsInView] = useState(true);
-  const [selectedSpan, setSelectedSpan] = useState<HighlightSpan | null>(null);
-  const [copiedIncident, setCopiedIncident] = useState(false);
+  const [selectedSpanState, setSelectedSpanState] = useState<{
+    scanId: string;
+    span: HighlightSpan | null;
+  } | null>(null);
+  const [copiedScanId, setCopiedScanId] = useState<string | null>(null);
   const [intelByDomain, setIntelByDomain] = useState<Record<string, DomainEnrichmentResult>>({});
 
-  useEffect(() => {
-    setSelectedSpan(result?.highlights[0] ?? null);
-    setCopiedIncident(false);
-  }, [result?.id]);
+  const selectedSpan =
+    selectedSpanState && selectedSpanState.scanId === result?.id
+      ? selectedSpanState.span
+      : result?.highlights[0] ?? null;
+
+  const copiedIncident = copiedScanId !== null && copiedScanId === result?.id;
+
+  const primaryDomain = result?.urls[0]?.registrableDomain ?? '';
+  const primaryRawUrl = result?.urls[0]?.raw ?? '';
+  const primaryIsIp = result?.urls[0]?.isIpAddress ?? false;
 
   useEffect(() => {
-    if (!autoVerifySignal || !result || result.urls.length === 0) return;
-    const primary = result.urls[0];
-    if (!primary.registrableDomain || primary.isIpAddress) return;
+    if (!autoVerifySignal || !primaryDomain || primaryIsIp) return;
     let cancelled = false;
-    setIntelByDomain((prev) => ({
-      ...prev,
-      [primary.registrableDomain]: { domain: primary.registrableDomain, status: 'loading', errors: [] },
-    }));
-    enrichDomainIntel(primary.registrableDomain, primary.raw, intelConfig).then((enriched) => {
-      if (!cancelled) {
-        setIntelByDomain((prev) => ({
-          ...prev,
-          [primary.registrableDomain]: enriched,
-        }));
-      }
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      setIntelByDomain((prev) => ({
+        ...prev,
+        [primaryDomain]: { domain: primaryDomain, status: 'loading', errors: [] },
+      }));
+      enrichDomainIntel(primaryDomain, primaryRawUrl, intelConfig).then((enriched) => {
+        if (!cancelled) {
+          setIntelByDomain((prev) => ({
+            ...prev,
+            [primaryDomain]: enriched,
+          }));
+        }
+      });
     });
     return () => {
       cancelled = true;
     };
-  }, [autoVerifySignal]);
+  }, [autoVerifySignal, primaryDomain, primaryRawUrl, primaryIsIp, intelConfig]);
 
   const annotatedSegments = useMemo(() => {
     if (!result) return [];
@@ -212,8 +222,11 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
     const md = formatIncidentMarkdown(result);
     try {
       await navigator.clipboard.writeText(md);
-      setCopiedIncident(true);
-      window.setTimeout(() => setCopiedIncident(false), 2000);
+      const currentScanId = result.id;
+      setCopiedScanId(currentScanId);
+      window.setTimeout(() => {
+        setCopiedScanId((prev) => (prev === currentScanId ? null : prev));
+      }, 2000);
     } catch {
       // ignore
     }
@@ -644,8 +657,12 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
                 <button
                   key={seg.key}
                   type="button"
-                  onMouseEnter={() => setSelectedSpan(seg.span)}
-                  onClick={() => setSelectedSpan(seg.span)}
+                  onMouseEnter={() =>
+                    setSelectedSpanState({ scanId: result.id, span: seg.span })
+                  }
+                  onClick={() =>
+                    setSelectedSpanState({ scanId: result.id, span: seg.span })
+                  }
                   className={`mx-0.5 inline rounded px-1 py-0.5 text-left font-mono text-[12.5px] transition-all cursor-pointer ${getHighlightStyle(
                     seg.span,
                     selectedSpan?.id === seg.span.id
