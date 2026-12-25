@@ -155,7 +155,7 @@ All dependencies in [`package.json`](package.json) are pinned to exact versions:
 HexShield/
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml                # Cross-OS (Ubuntu/macOS/Windows) x Node (20/22/24) CI + npm audit
+│   │   ├── ci.yml                # Cross-OS (Ubuntu/Windows) x Node (20/22/24) CI + npm audit
 │   │   └── release.yml           # Tagged (v*) build & GitHub Release packaging
 │   └── dependabot.yml            # Weekly npm & GitHub Actions dependency updates
 ├── docs/
