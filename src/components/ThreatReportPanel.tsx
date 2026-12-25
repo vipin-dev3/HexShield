@@ -20,6 +20,7 @@ import {
   ShieldX,
   ThumbsDown,
   ThumbsUp,
+  WrapText,
 } from 'lucide-react';
 import {
   AuthVerdict,
@@ -136,11 +137,13 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
   autoVerifySignal,
 }) => {
   const [defangUrlsInView, setDefangUrlsInView] = useState(true);
+  const [wrapLines, setWrapLines] = useState(true);
   const [selectedSpanState, setSelectedSpanState] = useState<{
     scanId: string;
     span: HighlightSpan | null;
   } | null>(null);
   const [copiedScanId, setCopiedScanId] = useState<string | null>(null);
+  const [copiedPayloadId, setCopiedPayloadId] = useState<string | null>(null);
   const [intelByDomain, setIntelByDomain] = useState<Record<string, DomainEnrichmentResult>>({});
 
   const selectedSpan =
@@ -149,6 +152,7 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
       : result?.highlights[0] ?? null;
 
   const copiedIncident = copiedScanId !== null && copiedScanId === result?.id;
+  const copiedPayload = copiedPayloadId !== null && copiedPayloadId === result?.id;
 
   const primaryDomain = result?.urls[0]?.registrableDomain ?? '';
   const primaryRawUrl = result?.urls[0]?.raw ?? '';
@@ -245,6 +249,23 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
     }));
   };
 
+  const handleCopyPayload = async () => {
+    if (!result) return;
+    const textToCopy = defangUrlsInView
+      ? result.urls.reduce((acc, u) => acc.split(u.raw).join(u.defanged), result.rawText)
+      : result.rawText;
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      const currentScanId = result.id;
+      setCopiedPayloadId(currentScanId);
+      window.setTimeout(() => {
+        setCopiedPayloadId((prev) => (prev === currentScanId ? null : prev));
+      }, 2000);
+    } catch {
+      // ignore
+    }
+  };
+
   if (!result) {
     return (
       <section className="hx-card flex min-h-[480px] flex-col items-center justify-center rounded-2xl p-8 text-center">
@@ -267,7 +288,10 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
   const trainedThisScan = lastTrainedFeedback?.scanId === result.id ? lastTrainedFeedback.label : null;
 
   return (
-    <section className="hx-card relative flex flex-col rounded-2xl overflow-hidden">
+    <section
+      id="threat-report-panel"
+      className="hx-card min-w-0 relative flex scroll-mt-20 flex-col rounded-2xl overflow-hidden"
+    >
       {/* Subtle Scan Progress Pulse Bar */}
       <div className="h-1 w-full bg-[var(--hx-surface-inset)] overflow-hidden">
         {isScanning ? (
@@ -286,11 +310,11 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
       </div>
 
       {/* Module 1: Verdict Gauge & Actions */}
-      <div className="border-b border-[var(--hx-border)] p-5">
+      <div className="border-b border-[var(--hx-border)] p-4 sm:p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
-              <svg className="h-24 w-24 -rotate-90" viewBox="0 0 100 100">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
+            <div className="relative flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center">
+              <svg className="h-20 w-20 sm:h-24 sm:w-24 -rotate-90" viewBox="0 0 100 100">
                 <circle
                   cx="50"
                   cy="50"
@@ -365,16 +389,16 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
               <button
                 type="button"
                 onClick={handleCopyIncident}
-                className="hx-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+                className="hx-panel inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
               >
                 {copiedIncident ? (
                   <>
-                    <Check className="h-3 w-3 text-[#10b981]" />
+                    <Check className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#10b981]" />
                     <span className="text-[#10b981]">Copied MD</span>
                   </>
                 ) : (
                   <>
-                    <ClipboardCopy className="h-3 w-3 text-[var(--hx-accent)]" />
+                    <ClipboardCopy className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
                     <span>Copy Incident MD</span>
                   </>
                 )}
@@ -382,9 +406,9 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
               <button
                 type="button"
                 onClick={() => exportStixBundle(result)}
-                className="hx-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+                className="hx-panel inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
               >
-                <FileJson className="h-3 w-3 text-[var(--hx-accent)]" />
+                <FileJson className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
                 <span>STIX 2.1 IOC</span>
               </button>
             </div>
@@ -396,25 +420,25 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onTrainSample(result.rawText, 'ham')}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                className={`inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-[11px] font-semibold transition-all cursor-pointer ${
                   trainedThisScan === 'ham'
                     ? 'border-[#10b981]/60 bg-[#10b981]/20 text-[#10b981]'
                     : 'border-[var(--hx-border)] bg-[var(--hx-surface-2)] text-[var(--hx-text-soft)] hover:border-[#10b981]/45 hover:text-[#10b981]'
                 }`}
               >
-                <ThumbsUp className="h-3 w-3" />
+                <ThumbsUp className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                 <span>{trainedThisScan === 'ham' ? 'Trained Safe' : 'Safe'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onTrainSample(result.rawText, 'spam')}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                className={`inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-[11px] font-semibold transition-all cursor-pointer ${
                   trainedThisScan === 'spam'
                     ? 'border-[#f43f5e]/60 bg-[#f43f5e]/20 text-[#f43f5e]'
                     : 'border-[var(--hx-border)] bg-[var(--hx-surface-2)] text-[var(--hx-text-soft)] hover:border-[#f43f5e]/45 hover:text-[#f43f5e]'
                 }`}
               >
-                <ThumbsDown className="h-3 w-3" />
+                <ThumbsDown className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                 <span>{trainedThisScan === 'spam' ? 'Trained Spam' : 'Spam'}</span>
               </button>
             </div>
@@ -423,7 +447,7 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
       </div>
 
       {/* Modular Forensic Cards */}
-      <div className="flex flex-col gap-4 p-5">
+      <div className="flex flex-col gap-4 p-4 sm:p-5">
         {/* Link Safety Verdict Banner & 6-Point Checklist */}
         {(result.channel === 'url' || result.channel === 'qr' || result.urls.length > 0) && (() => {
           const primaryUrl = result.urls[0];
@@ -607,37 +631,70 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
         )}
 
         {/* Annotated Threat View */}
-        <div className="hx-inset rounded-xl p-4">
+        <div className="hx-inset rounded-xl p-3.5 sm:p-4">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--hx-text)]">
                 Annotated Threat View
               </span>
               <span className="hx-panel rounded px-1.5 py-0.5 font-mono text-[10px] text-[var(--hx-muted)]">
-                Click or hover highlights
+                Tap highlights
               </span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setDefangUrlsInView((v) => !v)}
-              className="hx-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] text-[var(--hx-text-soft)] hover:border-[var(--hx-accent)] cursor-pointer"
-            >
-              {defangUrlsInView ? (
-                <>
-                  <Eye className="h-3 w-3 text-[#10b981]" />
-                  <span>hxxp:// Defanged</span>
-                </>
-              ) : (
-                <>
-                  <EyeOff className="h-3 w-3 text-[#f59e0b]" />
-                  <span>Raw URL Text</span>
-                </>
-              )}
-            </button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setWrapLines((w) => !w)}
+                className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] text-[var(--hx-text-soft)] hover:border-[var(--hx-accent)] cursor-pointer"
+              >
+                <WrapText className="h-3 w-3 text-[var(--hx-accent)]" />
+                <span>{wrapLines ? 'Wrap' : 'Scroll'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDefangUrlsInView((v) => !v)}
+                className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] text-[var(--hx-text-soft)] hover:border-[var(--hx-accent)] cursor-pointer"
+              >
+                {defangUrlsInView ? (
+                  <>
+                    <Eye className="h-3 w-3 text-[#10b981]" />
+                    <span>hxxp:// Defanged</span>
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="h-3 w-3 text-[#f59e0b]" />
+                    <span>Raw URL</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyPayload}
+                className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] text-[var(--hx-text-soft)] hover:border-[var(--hx-accent)] cursor-pointer"
+              >
+                {copiedPayload ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#10b981]" />
+                    <span className="text-[#10b981]">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <ClipboardCopy className="h-3 w-3 text-[var(--hx-accent)]" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
-          <div className="hx-card rounded-lg p-3 font-mono text-[12.5px] leading-relaxed text-[var(--hx-mono)] whitespace-pre-wrap break-words">
+          <div
+            className={`hx-card rounded-lg p-3 font-mono text-[12.5px] leading-relaxed text-[var(--hx-mono)] ${
+              wrapLines ? 'whitespace-pre-wrap break-words' : 'hx-scroll-x whitespace-pre'
+            }`}
+          >
             {result.subject && (
               <div className="mb-2 border-b border-[var(--hx-border)] pb-1.5 text-xs text-[var(--hx-muted)]">
                 <span className="font-semibold text-[var(--hx-accent)]">SUBJECT:</span>{' '}
@@ -720,7 +777,7 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
 
                 return (
                   <div key={`${u.raw}-${idx}`} className="hx-card rounded-lg p-3">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                       <div className="min-w-0 flex-1">
                         <p className="break-all font-mono text-xs font-semibold text-[var(--hx-mono)]">
                           {u.defanged}
@@ -749,7 +806,7 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
 
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`rounded border px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
+                          className={`inline-flex min-h-[32px] items-center rounded border px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
                             u.allowlisted || u.isVerifiedOfficial
                               ? 'border-[#10b981]/40 bg-[#10b981]/15 text-[#10b981]'
                               : u.riskScore >= 50
@@ -771,9 +828,9 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
                             type="button"
                             onClick={() => handleRunDomainIntel(u.registrableDomain, u.raw)}
                             disabled={intel?.status === 'loading'}
-                            className="hx-panel inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer disabled:opacity-50"
+                            className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded px-2.5 py-1 text-xs sm:text-[10px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer disabled:opacity-50"
                           >
-                            <Radar className="h-3 w-3 text-[var(--hx-accent)]" />
+                            <Radar className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
                             <span>{intel?.status === 'loading' ? 'Querying...' : 'Live Intel'}</span>
                           </button>
                         )}
@@ -782,9 +839,9 @@ export const ThreatReportPanel: React.FC<ThreatReportPanelProps> = ({
                           <button
                             type="button"
                             onClick={() => onAddAllowlistDomain(u.registrableDomain)}
-                            className="hx-panel inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-semibold text-[var(--hx-accent)] cursor-pointer"
+                            className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1 rounded px-2.5 py-1 text-xs sm:text-[10px] font-semibold text-[var(--hx-accent)] cursor-pointer"
                           >
-                            <Plus className="h-3 w-3" />
+                            <Plus className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                             <span>Allowlist</span>
                           </button>
                         )}

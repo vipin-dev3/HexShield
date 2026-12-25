@@ -36,36 +36,43 @@ export const CommandHeader: React.FC<CommandHeaderProps> = ({
         setMenuOpen(false);
       }
     };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
   }, []);
 
   const currentTheme = THEME_OPTIONS.find((t) => t.id === theme) ?? THEME_OPTIONS[0];
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-[var(--hx-border)] backdrop-blur-md"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--hx-bg) 88%, transparent)' }}
+      className="hx-safe-header sticky top-0 z-30 border-b border-[var(--hx-border)] backdrop-blur-md"
+      style={{ backgroundColor: 'color-mix(in srgb, var(--hx-bg) 90%, transparent)' }}
     >
-      <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2.5 px-3 py-2.5 sm:px-6 sm:py-3">
         {/* Brand & Engine Mode */}
-        <div className="flex items-center gap-3.5">
-          <div className="hx-card relative flex h-10 w-10 items-center justify-center rounded-xl border-[var(--hx-border-strong)]">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+          <div className="hx-card relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[var(--hx-border-strong)]">
             <ShieldCheck className="h-5 w-5 text-[var(--hx-accent)]" />
             <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#10b981] ring-2 ring-[var(--hx-bg)]" />
           </div>
 
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-lg font-bold tracking-tight text-[var(--hx-text)] sm:text-xl">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h1 className="hx-fluid-title shrink-0 font-bold tracking-tight text-[var(--hx-text)]">
                 Hex<span className="text-[var(--hx-accent)]">Shield</span>
               </h1>
-              <span className="hx-panel inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--hx-accent)]">
+              <span className="hx-panel hidden lg:inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--hx-accent)]">
                 <Cpu className="h-3 w-3" />
                 Hybrid Heuristic + NB Engine
               </span>
             </div>
-            <p className="text-xs text-[var(--hx-muted)]">
+            <p className="hidden md:block truncate text-xs text-[var(--hx-muted)]">
               Modular Threat Intelligence Console •{' '}
               <span className="font-mono text-[var(--hx-mono)] tabular-nums">{vocabSize}</span>{' '}
               TF-IDF terms
@@ -76,35 +83,44 @@ export const CommandHeader: React.FC<CommandHeaderProps> = ({
                 </span>
               ) : null}
             </p>
+            <p className="md:hidden truncate font-mono text-[11px] text-[var(--hx-muted)] tabular-nums">
+              NB Engine • {vocabSize} terms
+            </p>
           </div>
         </div>
 
         {/* Telemetry & Theme Switcher */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="hx-card flex items-center gap-2 rounded-lg px-3 py-1.5">
-            <Activity className="h-3.5 w-3.5 text-[var(--hx-accent)]" />
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-[11px] uppercase tracking-wider text-[var(--hx-muted)]">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <div
+            className="hx-card flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1.5"
+            title="Total scans run in this session"
+          >
+            <Activity className="h-3.5 w-3.5 shrink-0 text-[var(--hx-accent)]" />
+            <div className="flex items-baseline gap-1">
+              <span className="hidden md:inline text-[11px] uppercase tracking-wider text-[var(--hx-muted)]">
                 Scans
               </span>
-              <span className="font-mono text-sm font-semibold text-[var(--hx-text)] tabular-nums">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-[var(--hx-text)] tabular-nums">
                 {totalScans}
               </span>
             </div>
           </div>
 
-          <div className="hx-card flex items-center gap-2 rounded-lg px-3 py-1.5">
+          <div
+            className="hx-card flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1.5"
+            title="Flagged threats"
+          >
             <ShieldAlert
-              className={`h-3.5 w-3.5 ${
+              className={`h-3.5 w-3.5 shrink-0 ${
                 flaggedThreats > 0 ? 'text-[#f43f5e]' : 'text-[var(--hx-muted)]'
               }`}
             />
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-[11px] uppercase tracking-wider text-[var(--hx-muted)]">
+            <div className="flex items-baseline gap-1">
+              <span className="hidden md:inline text-[11px] uppercase tracking-wider text-[var(--hx-muted)]">
                 Flagged
               </span>
               <span
-                className={`font-mono text-sm font-semibold tabular-nums ${
+                className={`font-mono text-xs sm:text-sm font-semibold tabular-nums ${
                   flaggedThreats > 0 ? 'text-[#f43f5e]' : 'text-[var(--hx-text)]'
                 }`}
               >
@@ -117,12 +133,14 @@ export const CommandHeader: React.FC<CommandHeaderProps> = ({
           <div className="relative" ref={menuRef}>
             <button
               type="button"
+              aria-label={`Change theme (${currentTheme.name})`}
+              aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
-              className="hx-panel inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--hx-text)] hover:border-[var(--hx-accent)] cursor-pointer"
+              className="hx-panel inline-flex min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-0 items-center justify-center gap-2 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--hx-text)] hover:border-[var(--hx-accent)] cursor-pointer"
             >
-              <Palette className="h-3.5 w-3.5 text-[var(--hx-accent)]" />
+              <Palette className="h-4 w-4 sm:h-3.5 sm:w-3.5 text-[var(--hx-accent)]" />
               <span className="hidden sm:inline">{currentTheme.name}</span>
-              <span className="flex items-center -space-x-1">
+              <span className="hidden xs:flex sm:flex items-center -space-x-1">
                 {currentTheme.swatches.map((hex, i) => (
                   <span
                     key={i}
@@ -135,7 +153,7 @@ export const CommandHeader: React.FC<CommandHeaderProps> = ({
             </button>
 
             {menuOpen && (
-              <div className="hx-card absolute right-0 mt-2 w-64 rounded-xl p-1.5 z-50">
+              <div className="hx-card absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl p-1.5 z-50">
                 <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--hx-subtle)]">
                   Console Theme
                 </div>
@@ -150,7 +168,7 @@ export const CommandHeader: React.FC<CommandHeaderProps> = ({
                           onThemeChange(opt.id);
                           setMenuOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
                           selected
                             ? 'bg-[var(--hx-accent-soft)] text-[var(--hx-text)]'
                             : 'text-[var(--hx-text-soft)] hover:bg-[var(--hx-surface-2)]'

@@ -1,20 +1,5 @@
 import React from 'react';
-import {
-  History,
-  Layers,
-  Link2,
-  Mail,
-  QrCode,
-  Sliders,
-} from 'lucide-react';
-
-export type WorkspaceModuleId =
-  | 'link-guard'
-  | 'message-email'
-  | 'qr-lab'
-  | 'batch-triage'
-  | 'policy-studio'
-  | 'history-intel';
+import { WORKSPACE_MODULES, WorkspaceModuleId, WorkspaceModuleMeta } from '../data/modules';
 
 interface ModuleSidebarProps {
   activeModule: WorkspaceModuleId;
@@ -23,64 +8,13 @@ interface ModuleSidebarProps {
   activeRuleCount: number;
 }
 
-const MODULES: Array<{
-  id: WorkspaceModuleId;
-  title: string;
-  subtitle: string;
-  group: 'inspect' | 'manage';
-  icon: React.ReactNode;
-}> = [
-  {
-    id: 'link-guard',
-    title: 'Link Safety Guard',
-    subtitle: 'Instant URL safety check',
-    group: 'inspect',
-    icon: <Link2 className="h-4 w-4" />,
-  },
-  {
-    id: 'message-email',
-    title: 'Message & EML',
-    subtitle: 'SMS, Email & SPF/DKIM',
-    group: 'inspect',
-    icon: <Mail className="h-4 w-4" />,
-  },
-  {
-    id: 'qr-lab',
-    title: 'QR Quishing Lab',
-    subtitle: 'Decode QR screenshots',
-    group: 'inspect',
-    icon: <QrCode className="h-4 w-4" />,
-  },
-  {
-    id: 'batch-triage',
-    title: 'Batch Triage',
-    subtitle: 'Bulk .txt / .csv scan',
-    group: 'inspect',
-    icon: <Layers className="h-4 w-4" />,
-  },
-  {
-    id: 'policy-studio',
-    title: 'Policy & Rules',
-    subtitle: 'Allowlist, regex & weights',
-    group: 'manage',
-    icon: <Sliders className="h-4 w-4" />,
-  },
-  {
-    id: 'history-intel',
-    title: 'Log & Intel Hub',
-    subtitle: 'Scans, APIs & extension',
-    group: 'manage',
-    icon: <History className="h-4 w-4" />,
-  },
-];
-
 export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
   activeModule,
   onSelectModule,
   historyCount,
   activeRuleCount,
 }) => {
-  const renderButton = (mod: (typeof MODULES)[number]) => {
+  const renderButton = (mod: WorkspaceModuleMeta) => {
     const active = activeModule === mod.id;
     const badge =
       mod.id === 'policy-studio'
@@ -94,7 +28,7 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
         key={mod.id}
         type="button"
         onClick={() => onSelectModule(mod.id)}
-        className={`group flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
+        className={`group flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
           active
             ? 'border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-text)] shadow-sm'
             : 'border-transparent bg-transparent text-[var(--hx-muted)] hover:border-[var(--hx-border)] hover:bg-[var(--hx-surface-2)] hover:text-[var(--hx-text)]'
@@ -126,12 +60,15 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
   };
 
   return (
-    <aside className="hx-card rounded-2xl p-3 lg:sticky lg:top-[76px]">
+    <aside
+      aria-label="Workspace modules"
+      className="hx-card hidden md:block rounded-2xl p-3 lg:sticky lg:top-[76px]"
+    >
       <div className="mb-2 px-1.5 text-[10px] font-bold uppercase tracking-widest text-[var(--hx-subtle)]">
         Inspection Modules
       </div>
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
-        {MODULES.filter((m) => m.group === 'inspect').map(renderButton)}
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-1">
+        {WORKSPACE_MODULES.filter((m) => m.group === 'inspect').map(renderButton)}
       </div>
 
       <div className="my-3 border-t border-[var(--hx-border)]" />
@@ -140,7 +77,7 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
         Governance &amp; Telemetry
       </div>
       <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
-        {MODULES.filter((m) => m.group === 'manage').map(renderButton)}
+        {WORKSPACE_MODULES.filter((m) => m.group === 'manage').map(renderButton)}
       </div>
     </aside>
   );

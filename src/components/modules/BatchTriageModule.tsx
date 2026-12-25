@@ -28,9 +28,9 @@ function verdictPillStyle(verdict: ThreatVerdict): string {
     case 'CRITICAL PHISHING':
       return 'border-[#f43f5e]/45 bg-[#f43f5e]/15 text-[#f43f5e]';
     case 'SPAM':
-      return 'border-[#f43f5e]/35 bg-[#f43f5e]/10 text-[#fb7185]';
+      return 'border-[#f43f5e]/35 bg-[#f43f5e]/10 text-[#e11d48]';
     case 'SUSPICIOUS':
-      return 'border-[#f59e0b]/40 bg-[#f59e0b]/15 text-[#f59e0b]';
+      return 'border-[#f59e0b]/40 bg-[#f59e0b]/15 text-[#d97706]';
     case 'CLEAN':
       return 'border-[#10b981]/35 bg-[#10b981]/12 text-[#10b981]';
   }
@@ -115,22 +115,24 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
   };
 
   return (
-    <section className="hx-card flex flex-col rounded-2xl overflow-hidden">
-      <div className="border-b border-[var(--hx-border)] px-5 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]">
+    <section className="hx-card min-w-0 flex flex-col rounded-2xl overflow-hidden">
+      <div className="border-b border-[var(--hx-border)] px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]">
               <Layers className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-sm font-bold text-[var(--hx-text)]">Batch Triage Center</h2>
+            <div className="min-w-0">
+              <h2 className="hx-fluid-heading font-bold text-[var(--hx-text)]">
+                Batch Triage Center
+              </h2>
               <p className="text-xs text-[var(--hx-muted)]">
                 Classify multi-line message logs or .txt / .csv exports in one pass
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <input
               ref={batchFileRef}
               type="file"
@@ -141,7 +143,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
             <button
               type="button"
               onClick={() => batchFileRef.current?.click()}
-              className="hx-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+              className="hx-panel inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
             >
               <Upload className="h-3.5 w-3.5 text-[var(--hx-accent)]" />
               <span>Upload .txt / .csv</span>
@@ -149,7 +151,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
             <button
               type="button"
               onClick={onLoadBatchSample}
-              className="hx-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+              className="hx-panel inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
             >
               <FileSpreadsheet className="h-3.5 w-3.5 text-[var(--hx-accent)]" />
               <span>Load Sample</span>
@@ -158,13 +160,14 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3.5 p-5">
+      <div className="flex flex-col gap-3.5 p-4 sm:p-5">
         <textarea
           rows={6}
           value={batchText}
           onChange={(e) => onBatchTextChange(e.target.value)}
+          spellCheck={false}
           placeholder="Paste one SMS, email snippet, or URL per line to triage in bulk..."
-          className="hx-inset w-full resize-y rounded-xl p-3 font-mono text-xs leading-relaxed text-[var(--hx-mono)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
+          className="hx-inset w-full resize-y rounded-xl p-3 font-mono text-base sm:text-xs leading-relaxed text-[var(--hx-mono)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -175,7 +178,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
             type="button"
             onClick={onRunBatch}
             disabled={batchLineCount === 0}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition-opacity disabled:opacity-45 cursor-pointer"
+            className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition-opacity disabled:opacity-45 cursor-pointer"
             style={{
               backgroundColor: 'var(--hx-accent)',
               color: 'var(--hx-accent-contrast)',
@@ -189,7 +192,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
         {batchResults.length > 0 && (
           <div className="mt-1 flex flex-col gap-2.5 border-t border-[var(--hx-border)] pt-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="hx-scroll-x flex sm:flex-wrap items-center gap-1.5 pb-1">
                 {(
                   [
                     { key: 'ALL', label: `All (${batchCounts.all})` },
@@ -202,7 +205,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
                     key={f.key}
                     type="button"
                     onClick={() => onBatchFilterChange(f.key)}
-                    className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer tabular-nums ${
+                    className={`min-h-[44px] sm:min-h-[30px] shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer tabular-nums ${
                       batchFilter === f.key
                         ? 'border-[var(--hx-accent)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                         : 'border-[var(--hx-border)] bg-[var(--hx-surface-inset)] text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -217,7 +220,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => exportBatchToJson(filteredBatchResults)}
-                  className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+                  className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
                 >
                   <Download className="h-3 w-3 text-[var(--hx-accent)]" />
                   <span>.JSON</span>
@@ -225,7 +228,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => exportBatchToCsv(filteredBatchResults)}
-                  className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+                  className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
                 >
                   <Download className="h-3 w-3 text-[var(--hx-accent)]" />
                   <span>.CSV</span>
@@ -233,7 +236,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
               </div>
             </div>
 
-            <div className="max-h-[280px] space-y-1.5 overflow-y-auto pr-1">
+            <div className="max-h-[320px] space-y-2 overflow-y-auto pr-1">
               {filteredBatchResults.map((item) => {
                 const selected = selectedBatchIndex === item.index;
                 return (
@@ -241,7 +244,7 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
                     key={item.index}
                     type="button"
                     onClick={() => onSelectBatchItem(item)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
+                    className={`flex min-h-[52px] w-full flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
                       selected
                         ? 'border-[var(--hx-accent)] bg-[var(--hx-accent-soft)]'
                         : 'border-[var(--hx-border)] bg-[var(--hx-surface-inset)] hover:border-[var(--hx-border-strong)]'
@@ -260,9 +263,9 @@ export const BatchTriageModule: React.FC<BatchTriageModuleProps> = ({
                         </p>
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 items-center justify-between sm:justify-end gap-2">
                       <span className="font-mono text-xs font-bold text-[var(--hx-text)] tabular-nums">
-                        {item.result.riskScore}
+                        {item.result.riskScore}/100
                       </span>
                       <span
                         className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${verdictPillStyle(

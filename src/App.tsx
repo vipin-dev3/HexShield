@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CommandHeader } from './components/CommandHeader';
-import { ModuleSidebar, WorkspaceModuleId } from './components/ModuleSidebar';
+import { MobileNavBar } from './components/MobileNavBar';
+import { ModuleSidebar } from './components/ModuleSidebar';
+import { WorkspaceModuleId } from './data/modules';
 import { LinkSafetyModule } from './components/modules/LinkSafetyModule';
 import { MessageEmailModule } from './components/modules/MessageEmailModule';
 import { QrQuishingModule } from './components/modules/QrQuishingModule';
@@ -8,7 +10,7 @@ import { BatchTriageModule, BatchVerdictFilter } from './components/modules/Batc
 import { ThreatReportPanel } from './components/ThreatReportPanel';
 import { BottomConsoleTab, ScanHistoryAndRules } from './components/ScanHistoryAndRules';
 import { BATCH_SAMPLE_TEXT, SAMPLE_PRESETS } from './data/samplePresets';
-import { HexShieldThemeId } from './data/themes';
+import { HexShieldThemeId, THEME_OPTIONS } from './data/themes';
 import {
   analyzeThreat,
   DEFAULT_WEIGHT_PROFILE,
@@ -221,9 +223,14 @@ export function App() {
     label: 'spam' | 'ham';
   } | null>(null);
 
-  // Apply & persist theme
+  // Apply & persist theme + sync browser theme-color
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const activeTheme = THEME_OPTIONS.find((t) => t.id === theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme && activeTheme) {
+      metaTheme.setAttribute('content', activeTheme.swatches[0]);
+    }
     try {
       localStorage.setItem(STORAGE_KEYS.THEME, JSON.stringify(theme));
     } catch {
@@ -651,7 +658,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="hx-app-shell flex flex-col">
       <CommandHeader
         totalScans={history.length}
         flaggedThreats={flaggedThreats}
@@ -661,10 +668,10 @@ export function App() {
         onThemeChange={setTheme}
       />
 
-      <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-5 sm:px-6">
-        <div className="grid gap-5 lg:grid-cols-12 items-start">
-          {/* Left Module Navigation Rail */}
-          <div className="lg:col-span-3 xl:col-span-2">
+      <main className="mx-auto w-full max-w-[1480px] flex-1 px-3 py-4 pb-24 sm:px-6 sm:py-5 md:pb-6">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 items-start">
+          {/* Left Module Navigation Rail (md+ screens) */}
+          <div className="min-w-0 lg:col-span-3 xl:col-span-2">
             <ModuleSidebar
               activeModule={activeModule}
               onSelectModule={handleSelectModule}
@@ -674,7 +681,7 @@ export function App() {
           </div>
 
           {/* Active Feature Module Workspace */}
-          <div className="lg:col-span-9 xl:col-span-10">
+          <div className="min-w-0 lg:col-span-9 xl:col-span-10">
             {isFullWidthModule ? (
               <ScanHistoryAndRules
                 mode={activeModule === 'policy-studio' ? 'policy-studio' : 'history-intel'}
@@ -703,8 +710,8 @@ export function App() {
                 onIntelConfigChange={setIntelConfig}
               />
             ) : (
-              <div className="grid gap-5 xl:grid-cols-12 items-start">
-                <div className="xl:col-span-5">
+              <div className="grid gap-4 sm:gap-5 xl:grid-cols-12 items-start">
+                <div className="min-w-0 xl:col-span-5">
                   {activeModule === 'link-guard' && (
                     <LinkSafetyModule
                       urlText={urlText}
@@ -777,7 +784,7 @@ export function App() {
                   )}
                 </div>
 
-                <div className="xl:col-span-7">
+                <div className="min-w-0 xl:col-span-7">
                   <ThreatReportPanel
                     result={currentResult}
                     isScanning={isScanning}
@@ -795,6 +802,13 @@ export function App() {
           </div>
         </div>
       </main>
+
+      <MobileNavBar
+        activeModule={activeModule}
+        onSelectModule={handleSelectModule}
+        historyCount={history.length}
+        activeRuleCount={activeRuleCount}
+      />
     </div>
   );
 }

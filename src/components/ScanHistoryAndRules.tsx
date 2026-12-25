@@ -210,16 +210,16 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
       : 'history';
 
   return (
-    <section className="hx-card rounded-2xl overflow-hidden">
+    <section className="hx-card min-w-0 rounded-2xl overflow-hidden">
       {/* Header Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hx-border)] px-5 py-3.5">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--hx-border)] px-4 py-3 sm:px-5 sm:py-3.5">
+        <div className="hx-scroll-x flex items-center gap-2 pb-0.5">
           {mode === 'history-intel' ? (
             <>
               <button
                 type="button"
                 onClick={() => onTabChange('history')}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex min-h-[44px] sm:min-h-[34px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   effectiveTab === 'history'
                     ? 'border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                     : 'border-transparent text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -235,7 +235,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
               <button
                 type="button"
                 onClick={() => onTabChange('intel')}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex min-h-[44px] sm:min-h-[34px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   effectiveTab === 'intel'
                     ? 'border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                     : 'border-transparent text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -250,7 +250,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
               <button
                 type="button"
                 onClick={() => onTabChange('allowlist')}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex min-h-[44px] sm:min-h-[34px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   effectiveTab === 'allowlist'
                     ? 'border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                     : 'border-transparent text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -266,7 +266,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
               <button
                 type="button"
                 onClick={() => onTabChange('rules')}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex min-h-[44px] sm:min-h-[34px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   effectiveTab === 'rules'
                     ? 'border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                     : 'border-transparent text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -287,25 +287,25 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
             <button
               type="button"
               onClick={() => exportHistoryToJson(filteredHistory)}
-              className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+              className="hx-panel inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
             >
-              <Download className="h-3 w-3 text-[var(--hx-accent)]" />
+              <Download className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
               <span>Export JSON</span>
             </button>
             <button
               type="button"
               onClick={() => exportHistoryToCsv(filteredHistory)}
-              className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+              className="hx-panel inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
             >
-              <Download className="h-3 w-3 text-[var(--hx-accent)]" />
+              <Download className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
               <span>Export CSV</span>
             </button>
             <button
               type="button"
               onClick={onClearHistory}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#f43f5e]/30 bg-[#f43f5e]/10 px-2.5 py-1 text-[11px] font-semibold text-[#e11d48] hover:bg-[#f43f5e]/20 cursor-pointer"
+              className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-lg border border-[#f43f5e]/30 bg-[#f43f5e]/10 px-2.5 py-1 text-xs sm:text-[11px] font-semibold text-[#e11d48] hover:bg-[#f43f5e]/20 cursor-pointer"
             >
-              <Trash2 className="h-3 w-3" />
+              <Trash2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
               <span>Clear</span>
             </button>
           </div>
@@ -314,26 +314,26 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
 
       {/* TAB 1: Recent Scans */}
       {effectiveTab === 'history' && (
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--hx-subtle)]" />
+            <div className="relative flex-1 sm:max-w-md">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 sm:h-3.5 sm:w-3.5 -translate-y-1/2 text-[var(--hx-subtle)]" />
               <input
-                type="text"
+                type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search scan text, sender, or signal reason..."
-                className="hx-inset w-full rounded-xl py-2 pl-8 pr-3 text-xs text-[var(--hx-text)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
+                className="hx-inset min-h-[44px] sm:min-h-[36px] w-full rounded-xl py-2 pl-9 pr-3 text-base sm:text-xs text-[var(--hx-text)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="hx-scroll-x flex sm:flex-wrap items-center gap-1.5 pb-1">
               {(['ALL', 'CRITICAL PHISHING', 'SPAM', 'SUSPICIOUS', 'CLEAN'] as const).map((v) => (
                 <button
                   key={v}
                   type="button"
                   onClick={() => setVerdictFilter(v)}
-                  className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[44px] sm:min-h-[30px] shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] sm:text-[10px] font-semibold transition-colors cursor-pointer ${
                     verdictFilter === v
                       ? 'border-[var(--hx-accent)] bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                       : 'border-[var(--hx-border)] bg-[var(--hx-surface-inset)] text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -384,26 +384,28 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                     <p className="truncate text-[11px] text-[var(--hx-muted)]">{entry.topReason}</p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2.5">
-                    <div className="text-right font-mono tabular-nums">
-                      <div className="text-xs font-bold text-[var(--hx-text)]">
-                        {entry.riskScore}/100
+                  <div className="flex shrink-0 flex-wrap items-center justify-between sm:justify-end gap-2.5 pt-1 sm:pt-0">
+                    <div className="flex items-center gap-2.5">
+                      <div className="text-left sm:text-right font-mono tabular-nums">
+                        <div className="text-xs font-bold text-[var(--hx-text)]">
+                          {entry.riskScore}/100
+                        </div>
+                        <div className="text-[10px] text-[var(--hx-subtle)]">
+                          {entry.confidence}% conf
+                        </div>
                       </div>
-                      <div className="text-[10px] text-[var(--hx-subtle)]">
-                        {entry.confidence}% conf
-                      </div>
+                      <span
+                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${verdictBadgeClass(
+                          entry.verdict
+                        )}`}
+                      >
+                        {entry.verdict}
+                      </span>
                     </div>
-                    <span
-                      className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${verdictBadgeClass(
-                        entry.verdict
-                      )}`}
-                    >
-                      {entry.verdict}
-                    </span>
                     <button
                       type="button"
                       onClick={() => onInspectHistoryItem(entry)}
-                      className="hx-panel rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-accent)] hover:border-[var(--hx-accent)] cursor-pointer"
+                      className="hx-panel min-h-[44px] sm:min-h-[30px] rounded-lg px-3 py-1 text-xs sm:text-[11px] font-semibold text-[var(--hx-accent)] hover:border-[var(--hx-accent)] cursor-pointer"
                     >
                       Inspect
                     </button>
@@ -417,7 +419,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
 
       {/* TAB 2: Allowlist */}
       {effectiveTab === 'allowlist' && (
-        <div className="grid gap-5 p-5 lg:grid-cols-12">
+        <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
             <form onSubmit={handleCreateAllowlist} className="hx-inset rounded-xl p-4 space-y-3">
               <div>
@@ -436,7 +438,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                     key={type}
                     type="button"
                     onClick={() => setNewRuleType(type)}
-                    className={`rounded-md py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[32px] rounded-md py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors cursor-pointer ${
                       newRuleType === type
                         ? 'bg-[var(--hx-accent-soft)] text-[var(--hx-accent)]'
                         : 'text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -457,6 +459,9 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 </label>
                 <input
                   type="text"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   value={newRuleValue}
                   onChange={(e) => setNewRuleValue(e.target.value)}
                   placeholder={
@@ -466,7 +471,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                       ? 'e.g. NORTHWIND or noreply@github.com'
                       : 'e.g. sprint planning notes'
                   }
-                  className="hx-card w-full rounded-lg px-3 py-2 font-mono text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
+                  className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-3 py-2 font-mono text-base sm:text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
                 />
               </div>
 
@@ -479,14 +484,14 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                   value={newRuleNote}
                   onChange={(e) => setNewRuleNote(e.target.value)}
                   placeholder="e.g. Official corporate vendor notifications"
-                  className="hx-card w-full rounded-lg px-3 py-2 text-xs text-[var(--hx-text)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
+                  className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-3 py-2 text-base sm:text-xs text-[var(--hx-text)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={!newRuleValue.trim()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold uppercase tracking-wider disabled:opacity-45 cursor-pointer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold uppercase tracking-wider disabled:opacity-45 cursor-pointer"
                 style={{
                   backgroundColor: 'var(--hx-accent)',
                   color: 'var(--hx-accent-contrast)',
@@ -510,9 +515,9 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 type="button"
                 onClick={onResetCalibration}
                 disabled={customTrainedCount === 0}
-                className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[var(--hx-text-soft)] disabled:opacity-40 cursor-pointer"
+                className="hx-panel inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] disabled:opacity-40 cursor-pointer"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcw className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                 <span>Reset</span>
               </button>
             </div>
@@ -533,11 +538,11 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 <p className="text-xs text-[var(--hx-muted)]">No allowlist rules configured.</p>
               </div>
             ) : (
-              <div className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
+              <div className="max-h-[360px] space-y-2 overflow-y-auto pr-1">
                 {allowlist.map((rule) => (
                   <div
                     key={rule.id}
-                    className={`hx-inset flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors ${
+                    className={`hx-inset flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 transition-colors ${
                       rule.enabled ? '' : 'opacity-55'
                     }`}
                   >
@@ -555,11 +560,11 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                       )}
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 items-center justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => onToggleAllowlistRule(rule.id)}
-                        className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold cursor-pointer ${
+                        className={`min-h-[44px] sm:min-h-[30px] rounded-lg border px-3 py-1 font-mono text-[11px] sm:text-[10px] font-semibold cursor-pointer ${
                           rule.enabled
                             ? 'border-[#10b981]/40 bg-[#10b981]/15 text-[#10b981]'
                             : 'border-[var(--hx-border)] bg-[var(--hx-surface)] text-[var(--hx-muted)]'
@@ -571,9 +576,9 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                         type="button"
                         onClick={() => onDeleteAllowlistRule(rule.id)}
                         aria-label={`Delete allowlist rule ${rule.value}`}
-                        className="hx-panel rounded-lg p-1.5 text-[var(--hx-muted)] hover:border-[#f43f5e] hover:text-[#f43f5e] cursor-pointer"
+                        className="hx-panel flex min-h-[44px] min-w-[44px] sm:min-h-[30px] sm:min-w-[30px] items-center justify-center rounded-lg p-1.5 text-[var(--hx-muted)] hover:border-[#f43f5e] hover:text-[#f43f5e] cursor-pointer"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                       </button>
                     </div>
                   </div>
@@ -586,7 +591,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
 
       {/* TAB 3: Custom Detection Rules & Weight Tuning Studio */}
       {effectiveTab === 'rules' && (
-        <div className="grid gap-5 p-5 lg:grid-cols-12">
+        <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <form onSubmit={handleCreateCustomRule} className="hx-inset rounded-xl p-4 space-y-3">
               <div>
@@ -604,7 +609,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 placeholder="Rule name (e.g. Executive Wire Lure)"
-                className="hx-card w-full rounded-lg px-3 py-2 text-xs text-[var(--hx-text)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
+                className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-3 py-2 text-base sm:text-xs text-[var(--hx-text)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
               />
 
               <div className="hx-card grid grid-cols-3 gap-1.5 rounded-lg p-1">
@@ -613,7 +618,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                     key={t}
                     type="button"
                     onClick={() => setCustomType(t)}
-                    className={`rounded-md py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[32px] rounded-md py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors cursor-pointer ${
                       customType === t
                         ? 'bg-[#f43f5e]/20 text-[#f43f5e]'
                         : 'text-[var(--hx-muted)] hover:text-[var(--hx-text)]'
@@ -626,6 +631,9 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
 
               <input
                 type="text"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={customPattern}
                 onChange={(e) => setCustomPattern(e.target.value)}
                 placeholder={
@@ -635,10 +643,10 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                     ? 'Blocked domain (e.g. evil-corp-login.xyz)'
                     : 'Keyword phrase (e.g. CEO urgent request)'
                 }
-                className="hx-card w-full rounded-lg px-3 py-2 font-mono text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
+                className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-3 py-2 font-mono text-base sm:text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)] focus:border-[var(--hx-accent)] focus:outline-none"
               />
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="mb-1 flex justify-between text-[11px] text-[var(--hx-muted)] font-mono tabular-nums">
                     <span>Risk Weight</span>
@@ -651,7 +659,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                     step={5}
                     value={customWeight}
                     onChange={(e) => setCustomWeight(Number(e.target.value))}
-                    className="w-full accent-[#f43f5e]"
+                    className="h-8 w-full accent-[#f43f5e] cursor-pointer"
                   />
                 </div>
                 <div>
@@ -661,7 +669,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                     onChange={(e) =>
                       setCustomSeverity(e.target.value as CustomDetectionRule['severity'])
                     }
-                    className="hx-card w-full rounded-lg px-2.5 py-1.5 font-mono text-xs text-[var(--hx-text)]"
+                    className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-2.5 py-1.5 font-mono text-base sm:text-xs text-[var(--hx-text)]"
                   >
                     <option value="low">low</option>
                     <option value="medium">medium</option>
@@ -674,7 +682,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
               <button
                 type="submit"
                 disabled={!customName.trim() || !customPattern.trim()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#f43f5e]/50 bg-[#f43f5e] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#fb7185] disabled:opacity-45 cursor-pointer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#f43f5e]/50 bg-[#f43f5e] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#fb7185] disabled:opacity-45 cursor-pointer"
               >
                 <ShieldAlert className="h-3.5 w-3.5" />
                 <span>Add Detection Rule</span>
@@ -688,7 +696,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--hx-text)]">
                   Category Weight Tuning
                 </h3>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <input
                     ref={rulepackFileRef}
                     type="file"
@@ -699,23 +707,23 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                   <button
                     type="button"
                     onClick={() => rulepackFileRef.current?.click()}
-                    className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+                    className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
                   >
-                    <Upload className="h-3 w-3 text-[var(--hx-accent)]" />
+                    <Upload className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
                     <span>Import Rulepack</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => exportRulepackJson(allowlist, customRules, weightProfile)}
-                    className="hx-panel inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
+                    className="hx-panel inline-flex min-h-[44px] sm:min-h-[30px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs sm:text-[11px] font-semibold text-[var(--hx-text-soft)] hover:text-[var(--hx-text)] cursor-pointer"
                   >
-                    <Download className="h-3 w-3 text-[var(--hx-accent)]" />
+                    <Download className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[var(--hx-accent)]" />
                     <span>Export Rulepack</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onWeightProfileChange(DEFAULT_WEIGHT_PROFILE)}
-                    className="hx-panel rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--hx-muted)] hover:text-[var(--hx-text)] cursor-pointer"
+                    className="hx-panel min-h-[44px] sm:min-h-[30px] rounded-lg px-2.5 py-1 text-xs sm:text-[11px] font-semibold text-[var(--hx-muted)] hover:text-[var(--hx-text)] cursor-pointer"
                   >
                     Reset
                   </button>
@@ -795,11 +803,11 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                         </p>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2">
+                      <div className="flex shrink-0 items-center justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => onToggleCustomRule(rule.id)}
-                          className={`rounded-lg border px-2 py-1 font-mono text-[10px] font-semibold cursor-pointer ${
+                          className={`min-h-[44px] sm:min-h-[30px] rounded-lg border px-3 py-1 font-mono text-[11px] sm:text-[10px] font-semibold cursor-pointer ${
                             rule.enabled
                               ? 'border-[#10b981]/40 bg-[#10b981]/15 text-[#10b981]'
                               : 'border-[var(--hx-border)] bg-[var(--hx-surface)] text-[var(--hx-muted)]'
@@ -811,9 +819,9 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                           type="button"
                           onClick={() => onDeleteCustomRule(rule.id)}
                           aria-label={`Delete custom rule ${rule.name}`}
-                          className="hx-panel rounded-lg p-1.5 text-[var(--hx-muted)] hover:border-[#f43f5e] hover:text-[#f43f5e] cursor-pointer"
+                          className="hx-panel flex min-h-[44px] min-w-[44px] sm:min-h-[30px] sm:min-w-[30px] items-center justify-center rounded-lg p-1.5 text-[var(--hx-muted)] hover:border-[#f43f5e] hover:text-[#f43f5e] cursor-pointer"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                         </button>
                       </div>
                     </div>
@@ -827,7 +835,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
 
       {/* TAB 4: Threat Intel Connectors & Companion Extension */}
       {effectiveTab === 'intel' && (
-        <div className="grid gap-5 p-5 lg:grid-cols-12">
+        <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-12">
           <div className="hx-inset lg:col-span-7 rounded-xl p-4 space-y-3.5">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--hx-text)]">
@@ -840,7 +848,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
             </div>
 
             <div className="grid gap-2.5 sm:grid-cols-2">
-              <label className="hx-card flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[var(--hx-text)] cursor-pointer">
+              <label className="hx-card flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs text-[var(--hx-text)] cursor-pointer">
                 <span>RDAP Domain Age (rdap.org)</span>
                 <input
                   type="checkbox"
@@ -848,11 +856,11 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                   onChange={(e) =>
                     onIntelConfigChange({ ...intelConfig, enableRdap: e.target.checked })
                   }
-                  className="accent-[var(--hx-accent)]"
+                  className="h-5 w-5 accent-[var(--hx-accent)] cursor-pointer"
                 />
               </label>
 
-              <label className="hx-card flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[var(--hx-text)] cursor-pointer">
+              <label className="hx-card flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs text-[var(--hx-text)] cursor-pointer">
                 <span>DNS-over-HTTPS (dns.google)</span>
                 <input
                   type="checkbox"
@@ -860,7 +868,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                   onChange={(e) =>
                     onIntelConfigChange({ ...intelConfig, enableDoh: e.target.checked })
                   }
-                  className="accent-[var(--hx-accent)]"
+                  className="h-5 w-5 accent-[var(--hx-accent)] cursor-pointer"
                 />
               </label>
             </div>
@@ -872,12 +880,13 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 </label>
                 <input
                   type="password"
+                  autoComplete="off"
                   value={intelConfig.safeBrowsingApiKey}
                   onChange={(e) =>
                     onIntelConfigChange({ ...intelConfig, safeBrowsingApiKey: e.target.value })
                   }
                   placeholder="Optional BYO key"
-                  className="hx-card w-full rounded-lg px-2.5 py-1.5 font-mono text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)]"
+                  className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-2.5 py-1.5 font-mono text-base sm:text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)]"
                 />
               </div>
 
@@ -887,12 +896,13 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 </label>
                 <input
                   type="password"
+                  autoComplete="off"
                   value={intelConfig.virusTotalApiKey}
                   onChange={(e) =>
                     onIntelConfigChange({ ...intelConfig, virusTotalApiKey: e.target.value })
                   }
                   placeholder="Optional BYO key"
-                  className="hx-card w-full rounded-lg px-2.5 py-1.5 font-mono text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)]"
+                  className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-2.5 py-1.5 font-mono text-base sm:text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)]"
                 />
               </div>
 
@@ -902,12 +912,13 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
                 </label>
                 <input
                   type="password"
+                  autoComplete="off"
                   value={intelConfig.urlhausAuthKey}
                   onChange={(e) =>
                     onIntelConfigChange({ ...intelConfig, urlhausAuthKey: e.target.value })
                   }
                   placeholder="Optional BYO key"
-                  className="hx-card w-full rounded-lg px-2.5 py-1.5 font-mono text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)]"
+                  className="hx-card min-h-[44px] sm:min-h-[36px] w-full rounded-lg px-2.5 py-1.5 font-mono text-base sm:text-xs text-[var(--hx-mono)] placeholder-[var(--hx-subtle)]"
                 />
               </div>
             </div>
@@ -934,7 +945,7 @@ export const ScanHistoryAndRules: React.FC<ScanHistoryAndRulesProps> = ({
             <button
               type="button"
               onClick={handleCopyBookmarklet}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--hx-accent)] cursor-pointer"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--hx-border-strong)] bg-[var(--hx-accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--hx-accent)] cursor-pointer"
             >
               {copiedBookmarklet ? (
                 <>
